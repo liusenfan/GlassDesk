@@ -1,0 +1,7 @@
+*.old.exe
+smoke_report.txt
+*.pdb
+*.user
+.vs/
+bin/
+obj/
