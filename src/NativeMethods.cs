@@ -7,7 +7,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace MacDesk
+namespace GlassDesk
 {
     internal static class NativeMethods
     {
@@ -309,7 +309,7 @@ namespace MacDesk
             SetWindowPos(hwnd, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
         }
 
-        public static void ApplyMacGlass(Window window, bool isDark, bool hideNativeBorder = false, bool useCrystalClearGlass = true)
+        public static void ApplyGlassBackdrop(Window window, bool isDark, bool hideNativeBorder = false, bool useCrystalClearGlass = true)
         {
             var helper = new WindowInteropHelper(window);
             IntPtr hwnd = helper.Handle;

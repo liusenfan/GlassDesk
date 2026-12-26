@@ -8,7 +8,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Shell;
 
-namespace MacDesk
+namespace GlassDesk
 {
     public class SpotlightWindow : Window
     {
@@ -42,7 +42,7 @@ namespace MacDesk
             Topmost = true;
             Width = 560;
             SizeToContent = SizeToContent.Height;
-            FontFamily = ThemeManager.MacFont;
+            FontFamily = ThemeManager.GlassFont;
 
             WindowChrome.SetWindowChrome(this, new WindowChrome
             {
@@ -131,7 +131,7 @@ namespace MacDesk
             {
                 IntPtr hwnd = new WindowInteropHelper(this).Handle;
                 NativeMethods.ApplyToolWindowStyle(hwnd);
-                NativeMethods.ApplyMacGlass(this, _config.IsDarkTheme, hideNativeBorder: false, useCrystalClearGlass: false);
+                NativeMethods.ApplyGlassBackdrop(this, _config.IsDarkTheme, hideNativeBorder: false, useCrystalClearGlass: false);
                 PositionWindow();
             };
 

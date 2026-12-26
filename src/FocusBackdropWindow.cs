@@ -10,7 +10,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 
-namespace MacDesk
+namespace GlassDesk
 {
     public class FocusBackdropWindow : Window
     {
@@ -18,7 +18,7 @@ namespace MacDesk
 
         public FocusBackdropWindow()
         {
-            Title = "MacDesk Focus Backdrop";
+            Title = "GlassDesk Focus Backdrop";
             WindowStyle = WindowStyle.None;
             AllowsTransparency = true;
             Background = System.Windows.Media.Brushes.Transparent;

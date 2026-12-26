@@ -5,7 +5,7 @@ using System.Web.Script.Serialization;
 using System.Windows;
 using System.Windows.Media;
 
-namespace MacDesk
+namespace GlassDesk
 {
     public class DesktopItem
     {
@@ -83,7 +83,7 @@ namespace MacDesk
     {
         private static readonly string ConfigDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "MacDesk");
+            "GlassDesk");
 
         public static string ConfigPath
         {

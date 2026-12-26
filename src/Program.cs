@@ -8,9 +8,9 @@ using System.Windows.Interop;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
-namespace MacDesk
+namespace GlassDesk
 {
-    public class MacDeskApp : Application
+    public class GlassDeskApp : Application
     {
         private const int SpotlightHotkeyId = 0x5101;
         private static Mutex _singleInstanceMutex;
@@ -36,16 +36,16 @@ namespace MacDesk
             bool smokeTest = args != null && args.Any(a => string.Equals(a, "--smoke-test", StringComparison.OrdinalIgnoreCase));
 
             bool createdNew;
-            _singleInstanceMutex = new Mutex(true, smokeTest ? "MacDesk_SmokeTest_Mutex" : "MacDesk_SingleInstance_Mutex_v1", out createdNew);
+            _singleInstanceMutex = new Mutex(true, smokeTest ? "GlassDesk_SmokeTest_Mutex" : "GlassDesk_SingleInstance_Mutex_v1", out createdNew);
             if (!createdNew)
             {
-                MessageBox.Show("MacDesk 已经在后台运行中，你可以在右下角系统托盘找到它的图标。", "MacDesk", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("GlassDesk 已经在后台运行中，你可以在右下角系统托盘找到它的图标。", "GlassDesk", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
             try
             {
-                var app = new MacDeskApp { _isSmokeTest = smokeTest };
+                var app = new GlassDeskApp { _isSmokeTest = smokeTest };
                 app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
                 app.Run();
             }
@@ -153,7 +153,7 @@ namespace MacDesk
         {
             try
             {
-                var parameters = new HwndSourceParameters("MacDeskHotkeySink")
+                var parameters = new HwndSourceParameters("GlassDeskHotkeySink")
                 {
                     Width = 0,
                     Height = 0,

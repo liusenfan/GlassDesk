@@ -3,7 +3,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $wpf = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\WPF"
-$outExe = Join-Path $root "MacDesk.exe"
+$outExe = Join-Path $root "GlassDesk.exe"
 $manifest = Join-Path $root "app.manifest"
 $srcDir = Join-Path $root "src"
 
@@ -35,7 +35,7 @@ $argsList = @(
     "/r:$wpf\PresentationFramework.dll"
 ) + $sources
 
-$oldExe = Join-Path $root "MacDesk.old.exe"
+$oldExe = Join-Path $root "GlassDesk.old.exe"
 if (Test-Path $oldExe) {
     Remove-Item $oldExe -Force -ErrorAction SilentlyContinue
 }
@@ -48,7 +48,7 @@ if (Test-Path $outExe) {
     }
 }
 
-Write-Host "Building MacDesk.exe from $($sources.Count) source files..." -ForegroundColor Cyan
+Write-Host "Building GlassDesk.exe from $($sources.Count) source files..." -ForegroundColor Cyan
 & $csc @argsList
 if ($LASTEXITCODE -ne 0) {
     throw "Compilation failed with exit code $LASTEXITCODE"

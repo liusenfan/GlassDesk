@@ -12,11 +12,11 @@ using System.Windows.Media.Effects;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-namespace MacDesk
+namespace GlassDesk
 {
     public class OrganizerCardWindow : Window
     {
-        public const string DragFormat = "MacDesk.DesktopItemPath";
+        public const string DragFormat = "GlassDesk.DesktopItemPath";
 
         // Outer shadow margin around the transparent glass card
         private const double OuterMargin = 8;
@@ -62,7 +62,7 @@ namespace MacDesk
         private int _currentItemCount;
         private Point _dragStartPoint;
         private DesktopItem _dragCandidate;
-        private MacThemePalette _palette;
+        private GlassThemePalette _palette;
 
         public bool IsEffectivelyLocked
         {
@@ -90,7 +90,7 @@ namespace MacDesk
             _onDrawerClosed = onDrawerClosed;
             _onDragStateChanged = onDragStateChanged;
 
-            Title = "MacDesk - " + category.Title;
+            Title = "GlassDesk - " + category.Title;
             WindowStyle = WindowStyle.None;
             AllowsTransparency = true;
             Background = Brushes.Transparent;
@@ -104,7 +104,7 @@ namespace MacDesk
             Width = CompactCardWidth;
             Height = CompactCardHeight;
             AllowDrop = true;
-            FontFamily = ThemeManager.MacFont;
+            FontFamily = ThemeManager.GlassFont;
 
             _collapseDelayTimer = new DispatcherTimer
             {
@@ -427,7 +427,7 @@ namespace MacDesk
 
         private void OpenCardHeaderMenu()
         {
-            var menu = ThemeManager.CreateMacContextMenu(_config.IsDarkTheme);
+            var menu = ThemeManager.CreateGlassContextMenu(_config.IsDarkTheme);
             _isContextMenuOpen = true;
             menu.Closed += (s, e) =>
             {
@@ -789,7 +789,7 @@ namespace MacDesk
         public void SyncHeaderMetadata()
         {
             _titleText.Text = Category.Title;
-            Title = "MacDesk - " + Category.Title;
+            Title = "GlassDesk - " + Category.Title;
         }
 
         public void RefreshItems()
@@ -986,7 +986,7 @@ namespace MacDesk
 
         private ContextMenu BuildItemContextMenu(DesktopItem item)
         {
-            var menu = ThemeManager.CreateMacContextMenu(_config.IsDarkTheme);
+            var menu = ThemeManager.CreateGlassContextMenu(_config.IsDarkTheme);
 
             var openMi = new MenuItem { Header = "打开" };
             openMi.Click += (s, e) => DesktopService.LaunchItem(item.FullPath);

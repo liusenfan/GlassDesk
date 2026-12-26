@@ -8,7 +8,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
-namespace MacDesk
+namespace GlassDesk
 {
     public class DesktopService : IDisposable
     {
@@ -323,7 +323,7 @@ namespace MacDesk
             }
             catch (Exception ex)
             {
-                MessageBox.Show("无法打开项目：\n" + ex.Message, "MacDesk", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("无法打开项目：\n" + ex.Message, "GlassDesk", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
@@ -338,7 +338,7 @@ namespace MacDesk
         }
 
         private const string RunRegistryKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        private const string RunValueName = "MacDesk";
+        private const string RunValueName = "GlassDesk";
 
         public static bool IsAutoStartEnabled()
         {

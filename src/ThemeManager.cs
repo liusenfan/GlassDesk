@@ -3,9 +3,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace MacDesk
+namespace GlassDesk
 {
-    public class MacThemePalette
+    public class GlassThemePalette
     {
         public bool IsDark { get; set; }
         public Brush CardTint { get; set; }
@@ -27,9 +27,9 @@ namespace MacDesk
 
     public static class ThemeManager
     {
-        public static readonly FontFamily MacFont = new FontFamily("Segoe UI Variable Display, Segoe UI, Microsoft YaHei UI");
+        public static readonly FontFamily GlassFont = new FontFamily("Segoe UI Variable Display, Segoe UI, Microsoft YaHei UI");
 
-        public static MacThemePalette GetPalette(bool isDark, double cardOpacity)
+        public static GlassThemePalette GetPalette(bool isDark, double cardOpacity)
         {
             // Crystal-clear transparent glass: 0.04 (ultra clear) to 0.55 (tinted glass)
             double clamped = Math.Max(0.04, Math.Min(0.55, cardOpacity));
@@ -67,7 +67,7 @@ namespace MacDesk
                     new Point(0, 1));
                 sheen.Freeze();
 
-                return new MacThemePalette
+                return new GlassThemePalette
                 {
                     IsDark = true,
                     CardTint = glassGrad,
@@ -120,7 +120,7 @@ namespace MacDesk
                 new Point(0, 1));
             lightSheen.Freeze();
 
-            return new MacThemePalette
+            return new GlassThemePalette
             {
                 IsDark = false,
                 CardTint = lightGlassGrad,
@@ -165,11 +165,11 @@ namespace MacDesk
             return FrozenBrush(fallback);
         }
 
-        public static ContextMenu CreateMacContextMenu(bool isDark)
+        public static ContextMenu CreateGlassContextMenu(bool isDark)
         {
             var menu = new ContextMenu
             {
-                FontFamily = MacFont,
+                FontFamily = GlassFont,
                 FontSize = 12.5,
                 Padding = new Thickness(4)
             };

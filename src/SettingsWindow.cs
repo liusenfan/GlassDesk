@@ -7,7 +7,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Shell;
 
-namespace MacDesk
+namespace GlassDesk
 {
     public class SettingsWindow : Window
     {
@@ -41,7 +41,7 @@ namespace MacDesk
             Width = 500;
             Height = 540;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
-            FontFamily = ThemeManager.MacFont;
+            FontFamily = ThemeManager.GlassFont;
 
             WindowChrome.SetWindowChrome(this, new WindowChrome
             {
@@ -55,7 +55,7 @@ namespace MacDesk
 
             SourceInitialized += (s, e) =>
             {
-                NativeMethods.ApplyMacGlass(this, _config.IsDarkTheme, hideNativeBorder: false, useCrystalClearGlass: false);
+                NativeMethods.ApplyGlassBackdrop(this, _config.IsDarkTheme, hideNativeBorder: false, useCrystalClearGlass: false);
             };
         }
 
@@ -158,7 +158,7 @@ namespace MacDesk
             hideNativeCheck.Unchecked += (s, e) => { _config.HideNativeDesktopIcons = false; _onDesktopIconsSettingChanged(); };
             body.Children.Add(hideNativeCheck);
 
-            var autoStartCheck = CreateCheckBox("开机自动启动 MacDesk", DesktopService.IsAutoStartEnabled(), palette);
+            var autoStartCheck = CreateCheckBox("开机自动启动 GlassDesk", DesktopService.IsAutoStartEnabled(), palette);
             autoStartCheck.Checked += (s, e) => DesktopService.SetAutoStart(true);
             autoStartCheck.Unchecked += (s, e) => DesktopService.SetAutoStart(false);
             body.Children.Add(autoStartCheck);
@@ -281,11 +281,11 @@ namespace MacDesk
             BuildUI();
             if (IsLoaded)
             {
-                NativeMethods.ApplyMacGlass(this, _config.IsDarkTheme, hideNativeBorder: false, useCrystalClearGlass: false);
+                NativeMethods.ApplyGlassBackdrop(this, _config.IsDarkTheme, hideNativeBorder: false, useCrystalClearGlass: false);
             }
         }
 
-        private void RebuildCategoryList(MacThemePalette palette)
+        private void RebuildCategoryList(GlassThemePalette palette)
         {
             _categoryListPanel.Children.Clear();
             foreach (var cat in _config.Categories.ToList())
@@ -354,7 +354,7 @@ namespace MacDesk
             }
         }
 
-        private static TextBlock CreateSectionHeader(string text, MacThemePalette palette)
+        private static TextBlock CreateSectionHeader(string text, GlassThemePalette palette)
         {
             return new TextBlock
             {
@@ -366,7 +366,7 @@ namespace MacDesk
             };
         }
 
-        private static CheckBox CreateCheckBox(string text, bool isChecked, MacThemePalette palette)
+        private static CheckBox CreateCheckBox(string text, bool isChecked, GlassThemePalette palette)
         {
             return new CheckBox
             {
@@ -379,7 +379,7 @@ namespace MacDesk
             };
         }
 
-        private static UIElement CreateSliderRow(string label, double min, double max, double value, MacThemePalette palette, Action<double> onChanged)
+        private static UIElement CreateSliderRow(string label, double min, double max, double value, GlassThemePalette palette, Action<double> onChanged)
         {
             var panel = new StackPanel { Margin = new Thickness(0, 4, 0, 8) };
             var top = new Grid();
@@ -410,7 +410,7 @@ namespace MacDesk
             return panel;
         }
 
-        private static Button CreateActionButton(string text, MacThemePalette palette, bool primary)
+        private static Button CreateActionButton(string text, GlassThemePalette palette, bool primary)
         {
             return new Button
             {

@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace MacDesk
+namespace GlassDesk
 {
     public class TrayController : IDisposable
     {
@@ -22,7 +22,7 @@ namespace MacDesk
             Action onOpenSettings,
             Action onExit)
         {
-            _generatedIcon = CreateMacStyleTrayIcon();
+            _generatedIcon = CreateGlassTrayIcon();
             var menu = new ContextMenuStrip();
 
             menu.Items.Add("快速搜索 (Alt+Space)", null, (s, e) => onOpenSpotlight());
@@ -42,7 +42,7 @@ namespace MacDesk
             _notifyIcon = new NotifyIcon
             {
                 Icon = _generatedIcon,
-                Text = "MacDesk - 轻量级毛玻璃桌面整理",
+                Text = "GlassDesk - 透明玻璃轻量桌面整理",
                 Visible = true,
                 ContextMenuStrip = menu
             };
@@ -59,7 +59,7 @@ namespace MacDesk
             catch { }
         }
 
-        private static Icon CreateMacStyleTrayIcon()
+        private static Icon CreateGlassTrayIcon()
         {
             using (var bmp = new Bitmap(32, 32))
             using (var g = Graphics.FromImage(bmp))
